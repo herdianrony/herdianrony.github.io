@@ -1,39 +1,24 @@
 ---
-title: Notes
-
+title: Catatan — Rony Herdian
+description: Catatan singkat tentang proses membangun produk dan belajar teknologi.
 layout: layouts/base
 ---
 
-# Notes
+<section class="page-intro container">
+  <p class="eyebrow">Tulisan & pemikiran</p>
+  <h1>Catatan dari proses <em>membangun.</em></h1>
+  <p class="lead">Hal-hal yang saya pelajari, pertanyaan yang sedang saya pikirkan, dan ide yang ingin saya simpan.</p>
+</section>
 
-<input type="text" id="note-search" placeholder="Search notes">
-
-<ul id="note-list">
-
-{% for note in collections.notes %}
-
-<li><a href="{{ note.url }}">{{ note.data.title }}</a></li>
-
-{% endfor %}
-
-</ul>
-
-<script>
-
-document.getElementById('note-search').addEventListener('input', function() {
-
-  const query = this.value.toLowerCase();
-
-  const items = document.querySelectorAll('#note-list li');
-
-  items.forEach(item => {
-
-    const text = item.textContent.toLowerCase();
-
-    item.style.display = text.includes(query) ? '' : 'none';
-
-  });
-
-});
-
-</script>
+<section class="container">
+  <ul class="note-list">
+    {% for note in collections.notes %}
+    <li>
+      <div>
+        <a href="{{ note.url }}">{{ note.data.title }}</a>
+        <p>{{ note.date | date: "%d %B %Y" }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
