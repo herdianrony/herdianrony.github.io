@@ -1,25 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title | default: "My Site" }}</title>
-    <meta name="description" content="{{ description | default: 'Personal website of Rony Herdian' }}">
-    <meta property="og:title" content="{{ title | default: 'My Site' }}">
-    <meta property="og:description" content="{{ description | default: 'Personal website of Rony Herdian' }}">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary">
-    <link href="https://cdn.jsdelivr.net/npm/beercss@3.13.1/dist/cdn/beer.min.css" rel="stylesheet">
-    <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@3.13.1/dist/cdn/beer.min.js"></script>
-    <script type="module"
-        src="https://cdn.jsdelivr.net/npm/material-dynamic-colors@1.1.2/dist/cdn/material-dynamic-colors.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>{{ title | default: "Rony Herdian — Independent Builder" }}</title>
+  <meta name="description" content="{{ description | default: 'Catatan, karya, dan eksperimen Rony Herdian — Independent Builder.' }}">
+  <meta property="og:title" content="{{ title | default: 'Rony Herdian — Independent Builder' }}">
+  <meta property="og:description" content="{{ description | default: 'Catatan, karya, dan eksperimen Rony Herdian — Independent Builder.' }}">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/css/site.css">
 </head>
-
 <body>
-    {% include "partials/header.html" %}
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  {% include "partials/header.html" %}
+  <main id="main">
     {{ content }}
-    {% include "partials/footer.html" %}
+  </main>
+  {% include "partials/footer.html" %}
 </body>
-
 </html>
