@@ -1,30 +1,31 @@
 module.exports = function (eleventyConfig) {
-    eleventyConfig.addPassthroughCopy("admin");
-    eleventyConfig.addPassthroughCopy("src/assets/images");
+  eleventyConfig.addPassthroughCopy("src/assets/images");
+  eleventyConfig.addPassthroughCopy("src/assets/css");
 
-    eleventyConfig.addCollection("notes", function (collectionApi) {
-        return collectionApi.getFilteredByGlob("src/notes/*.md").filter(item => !item.inputPath.includes('index.md'));
+  eleventyConfig.addCollection("notes", (collectionApi) =>
+    collectionApi.getFilteredByGlob("src/notes/*.md")
+      .filter((item) => !item.inputPath.endsWith("/index.md"))
+      .sort((a, b) => b.date - a.date)
+  );
+
+  eleventyConfig.addCollection("projects", (collectionApi) =>
+    collectionApi.getFilteredByGlob("src/projects/*.md")
+      .filter((item) => !item.inputPath.endsWith("/index.md"))
+      .sort((a, b) => b.date - a.date)
+  );
+
+  eleventyConfig.addCollection("tagList", (collectionApi) => {
+    const tags = new Set();
+    collectionApi.getAll().forEach((item) => {
+      (item.data.tags || []).forEach((tag) => tags.add(tag));
     });
+    return [...tags].sort();
+  });
 
-    eleventyConfig.addCollection("projects", function (collectionApi) {
-        return collectionApi.getFilteredByGlob("src/projects/*.md").filter(item => !item.inputPath.includes('index.md'));
-    });
-
-    eleventyConfig.addCollection("tagList", function (collection) {
-        let tagSet = new Set();
-        collection.getAll().forEach(item => {
-            if ("tags" in item.data) {
-                let tags = item.data.tags;
-                tags.forEach(tag => tagSet.add(tag));
-            }
-        });
-        return [...tagSet];
-    });
-
-    return {
-        dir: {
-            input: "src",
-            output: "_site"
-        }
-    };
+  return {
+    dir: {
+      input: "src",
+      output: "_site"
+    }
+  };
 };
