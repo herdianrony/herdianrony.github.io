@@ -1,26 +1,19 @@
 ---
-title: Third Project
-date: 2023-01-03
+title: Dicetakin Bangron
+date: 2026-11-29
 layout: layouts/base
-description: A mobile app project
-tags: [mobile, app]
-github: https://github.com/example/third-project
+description: Usaha percetakan rumahan yang sedang dikembangkan dengan dukungan kanal digital.
+tags: [printing, ecommerce, small-business]
+github: https://github.com/herdianrony/dicetakin
+status: Pengembangan bertahap
 ---
 
-<article>
-
-<h1>{{ title }}</h1>
-
-<p>{{ description }}</p>
-
-<p>Tags: {% for tag in tags %}<a href="/tags/{{ tag }}/">{{ tag }}</a> {% endfor %}</p>
-
-{% if github %}<p><a href="{{ github }}">GitHub</a></p>{% endif %}
-
-{% if demo %}<p><a href="{{ demo }}">Demo</a></p>{% endif %}
-
-# Third Project
-
-Details of the third project, a mobile app.
-
+<article class="prose container">
+  <p class="eyebrow">Small Business · Digital</p>
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ description }}</p>
+  <p>Dicetakin Bangron adalah usaha percetakan rumahan. Saya mengembangkan sisi digitalnya agar informasi produk, proses pemesanan, dan pengalaman pelanggan dapat ditata dengan lebih baik.</p>
+  <p>Proyek ini menjadi ruang belajar yang dekat dengan kebutuhan usaha sehari-hari: membuat teknologi membantu pekerjaan, bukan menambah kerumitan.</p>
+  <p><strong>Status:</strong> Pengembangan bertahap.</p>
+  <p><a class="text-link" href="{{ github }}" target="_blank" rel="noopener noreferrer">Lihat repositori di GitHub ↗</a></p>
 </article>

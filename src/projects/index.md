@@ -1,51 +1,25 @@
 ---
-title: Projects
-
+title: Proyek — Rony Herdian
+description: Beberapa proyek, eksperimen, dan produk digital yang sedang saya bangun.
 layout: layouts/base
 ---
 
-# My Projects
+<section class="page-intro container">
+  <p class="eyebrow">Pilihan karya</p>
+  <h1>Proyek yang sedang saya <em>bangun.</em></h1>
+  <p class="lead">Kumpulan produk, sistem, dan eksperimen. Sebagian masih dalam pengembangan, sebagian lainnya masih berupa eksplorasi ide.</p>
+</section>
 
-<select id="tag-filter">
-
-<option value="">All</option>
-
-<option value="web">web</option>
-
-<option value="project">project</option>
-
-<option value="app">app</option>
-
-<option value="demo">demo</option>
-
-</select>
-
-<ul id="project-list">
-
-{% for project in collections.projects %}
-
-<li data-tags="{{ project.data.tags | join: ',' }}"><a href="{{ project.url }}">{{ project.data.title }}</a>: {{ project.data.description }}</li>
-
-{% endfor %}
-
-</ul>
-
-<script>
-
-document.getElementById('tag-filter').addEventListener('change', function() {
-
-  const tag = this.value;
-
-  const items = document.querySelectorAll('#project-list li');
-
-  items.forEach(item => {
-
-    const itemTags = item.dataset.tags.split(',');
-
-    item.style.display = !tag || itemTags.includes(tag) ? '' : 'none';
-
-  });
-
-});
-
-</script>
+<section class="container">
+  <ul class="project-list">
+    {% for project in collections.projects %}
+    <li>
+      <div>
+        <a href="{{ project.url }}">{{ project.data.title }}</a>
+        <p>{{ project.data.description }}</p>
+      </div>
+      <span class="eyebrow">{{ project.data.status }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

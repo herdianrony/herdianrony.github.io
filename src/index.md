@@ -1,7 +1,8 @@
 ---
 layout: layouts/base
-
-title: Rony Herdian
+title: Rony Herdian — Independent Builder
+description: Rony Herdian (Bang Ron) — membangun perangkat lunak, sistem, dan pengalaman digital.
+permalink: /index.html
 ---
 
 {% include "sections/hero.html" %}

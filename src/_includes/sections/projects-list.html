@@ -1,17 +1,16 @@
-<section>
-
-    <h2>Latest Projects</h2>
-
-    <ul>
-
-        {% for project in collections.projects | sort: 'date' | reverse | slice: 0, 3 %}
-
-        <li><a href="{{ project.url }}">{{ project.data.title }}</a>: {{ project.data.description }}</li>
-
-        {% endfor %}
-
-    </ul>
-
-    <a href="/projects/">View all projects</a>
-
+<section class="container">
+  <p class="eyebrow">Pilihan karya</p>
+  <h2>Beberapa hal yang sedang saya <em>bangun.</em></h2>
+  <ul class="project-list">
+    {% for project in collections.projects | slice: 0, 3 %}
+    <li>
+      <div>
+        <a href="{{ project.url }}">{{ project.data.title }}</a>
+        <p>{{ project.data.description }}</p>
+      </div>
+      <span class="eyebrow">{{ project.data.status }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  <a class="more-link" href="/projects/">Semua proyek ↗</a>
 </section>

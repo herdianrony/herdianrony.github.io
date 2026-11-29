@@ -1,27 +1,19 @@
 ---
-title: My First Project
-date: 2023-01-01
+title: BangronDB
+date: 2026-11-29
 layout: layouts/base
-description: A sample project
-tags: [web, project]
-github: https://github.com/example/first-project
-demo: https://first-project-demo.com
+description: Database dokumen ringan untuk aplikasi PHP, dengan pendekatan yang sederhana dan fleksibel.
+tags: [php, database, open-source]
+github: https://github.com/herdianrony/BangronDB
+status: Dalam pengembangan
 ---
 
-<article>
-
-<h1>{{ title }}</h1>
-
-<p>{{ description }}</p>
-
-<p>Tags: {% for tag in tags %}<a href="/tags/{{ tag }}/">{{ tag }}</a> {% endfor %}</p>
-
-{% if github %}<p><a href="{{ github }}">GitHub</a></p>{% endif %}
-
-{% if demo %}<p><a href="{{ demo }}">Demo</a></p>{% endif %}
-
-# My First Project
-
-This is a description of my first project.
-
+<article class="prose container">
+  <p class="eyebrow">Database · PHP</p>
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ description }}</p>
+  <p>BangronDB adalah eksplorasi saya dalam membangun database dokumen yang terasa praktis untuk pengembangan aplikasi PHP. Fokusnya adalah menjaga pengalaman penggunaan tetap sederhana, tetapi tetap menyediakan kemampuan yang dibutuhkan aplikasi nyata.</p>
+  <p>Proyek ini saya kembangkan secara bertahap dengan perhatian pada API yang mudah dipahami, konfigurasi yang jelas, dan ruang untuk berkembang tanpa membuat fondasinya terlalu rumit.</p>
+  <p><strong>Status:</strong> Dalam pengembangan.</p>
+  <p><a class="text-link" href="{{ github }}" target="_blank" rel="noopener noreferrer">Lihat repositori di GitHub ↗</a></p>
 </article>
