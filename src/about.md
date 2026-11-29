@@ -12,7 +12,7 @@ permalink: /about/index.html
 </section>
 
 <section class="prose container">
-  <h2> cara saya bekerja</h2>
+  <h2>Cara saya bekerja</h2>
   <p>Bagi saya, membangun perangkat lunak bukan sekadar memilih teknologi. Hal yang lebih penting adalah memahami masalah, menentukan bagian yang benar-benar dibutuhkan, lalu membuat solusi yang mudah dipakai dan dirawat.</p>
   <p>Saya tertarik pada pertemuan antara logika dan estetika: struktur yang masuk akal, alur yang jelas, serta antarmuka yang terasa sederhana. Saya lebih memilih fondasi yang ringan dan tepat guna daripada arsitektur yang rumit tanpa alasan.</p>
   <h2>Hal yang saya kerjakan</h2>
