@@ -1,17 +1,15 @@
-<section>
-
-    <h2>Latest Notes</h2>
-
-    <ul>
-
-        {% for note in collections.notes | sort: 'date' | reverse | slice: 0, 4 %}
-
-        <li><a href="{{ note.url }}">{{ note.data.title }}</a></li>
-
-        {% endfor %}
-
-    </ul>
-
-    <a href="/notes/">View all notes</a>
-
+<section class="container">
+  <p class="eyebrow">Dari meja kerja</p>
+  <h2>Catatan dan hal yang <em>terpikirkan.</em></h2>
+  <ul class="note-list">
+    {% for note in collections.notes | slice: 0, 3 %}
+    <li>
+      <div>
+        <a href="{{ note.url }}">{{ note.data.title }}</a>
+        <p>{{ note.date | date: "%d %B %Y" }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  <a class="more-link" href="/notes/">Semua catatan ↗</a>
 </section>
