@@ -4,12 +4,13 @@ on:
   push:
     branches:
       - master
+      - 'site/**'
   pull_request:
     branches:
       - master
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: pages-${{ github.ref }}
